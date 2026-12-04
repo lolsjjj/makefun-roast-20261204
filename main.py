@@ -16,7 +16,7 @@ import shutil
 from pathlib import Path
 
 SOURCE_NAME = "entry.txt"
-MAX_CHARS = 200  # the gate rejects texts outside 1-200 characters
+MAX_CHARS = 200  # the gate rejects texts outside 1-200 characters (one line only)
 
 
 def main() -> None:
@@ -33,6 +33,7 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
     target = out_dir / SOURCE_NAME
     shutil.copyfile(source, target)
+    os.chmod(target, 0o644)
     if target.read_bytes() != source.read_bytes():
         raise SystemExit("copied text does not match the bundled original")
 
